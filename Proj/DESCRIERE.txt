@@ -1,0 +1,84 @@
+PROIECT INDIVIDUAL - SABLOANE DE PROIECTARE
+===========================================
+
+Titlu: Film Storyboard - planificator de filme (scene, cadre, buget, durata)
+Student: Petre Mihai
+
+1. DESCRIERE
+------------
+Aplicatia ajuta un regizor / o echipa de productie sa planifice un film
+inainte de filmare. Filmul este descompus intr-o structura de tip ARBORE:
+
+    Film
+     └── Scene (Scena)
+          └── Shot (Cadru)
+               ├── ScriptLine       - replica din scenariu (personaj + text)
+               ├── StoryboardImage  - schita / imaginea cadrului (URL + descriere)
+               ├── BudgetItem       - cost (EUR) pentru cadrul respectiv
+               └── Duration         - durata cadrului (secunde)
+
+Exemplu:
+    Film "Ultimul tren"
+     ├── Scena 1 "Gara noaptea" (exterior)
+     │    ├── Cadru 1.1 WIDE  -> imagine, 20 sec, 1500 EUR (lumini)
+     │    └── Cadru 1.2 CLOSE -> replica "Ana: Am pierdut trenul?", 8 sec
+     └── Scena 2 "Vagonul" (interior)
+          └── ...
+
+2. FUNCTIONALITATI
+------------------
+ - ADD:     adaugare film, scena, cadru si elemente (replica, imagine, buget, durata)
+ - VIEW:    vizualizarea arborelui complet al unui film (JSON si text indentat)
+ - SUMMARY: rezumatul filmului - durata totala, buget total, buget si durata
+            pe fiecare scena, numar de scene / cadre / replici / imagini;
+            bugetul poate fi calculat brut sau cu 10% contingenta
+ - Notificari live (Server-Sent Events) in interfata cand se modifica datele
+ - Stergere / editare noduri din arbore
+
+3. TEHNOLOGII
+-------------
+ - Java 17, Spring Boot (REST API, Spring Web MVC)
+ - Spring Data JPA + PostgreSQL (rulat in Docker cu docker-compose)
+ - H2 in memorie pentru teste
+ - Interfata web simpla: HTML + CSS + JavaScript (fara framework)
+
+4. SABLOANE DE PROIECTARE FOLOSITE (din laboratoare)
+-----------------------------------------------------
+ - Composite  (Lab 1): Film / Scene / Shot / elemente implementeaza Element
+ - Strategy   (Lab 2): CostStrategy - buget brut vs. buget cu contingenta
+ - Proxy      (Lab 2): StoryboardImageProxy - imaginea se incarca doar la cerere
+ - Visitor    (Lab 3): FilmSummaryVisitor (summary), TreeRenderVisitor (view text)
+ - Dependency Injection + Controllers (Lab 4)
+ - Repository + Adapter cu Spring Data JPA (Lab 5-6)
+ - Observer + Server-Sent Events (Lab 7)
+
+5. REST API
+-----------
+ GET    /api/films                        lista filme
+ POST   /api/films                        adauga film
+ GET    /api/films/{id}                   arborele complet al filmului
+ PUT    /api/films/{id}                   editeaza filmul
+ DELETE /api/films/{id}                   sterge filmul
+ POST   /api/films/{id}/scenes            adauga scena
+ DELETE /api/scenes/{id}                  sterge scena
+ POST   /api/scenes/{id}/shots            adauga cadru
+ DELETE /api/shots/{id}                   sterge cadru
+ POST   /api/shots/{id}/elements          adauga element (type: script|image|budget|duration)
+ DELETE /api/elements/{id}                sterge element
+ GET    /api/films/{id}/render            arborele ca text indentat
+ GET    /api/films/{id}/summary?cost=raw|contingency   rezumatul filmului
+ GET    /api/events                       evenimente live (SSE)
+
+6. RULARE
+---------
+ cd Proj
+ docker compose up -d          # porneste PostgreSQL
+ ./mvnw spring-boot:run        # porneste aplicatia
+ http://localhost:8080/        # interfata web
+ ./mvnw test                   # teste (H2)
+
+7. ORGANIZARE GIT
+-----------------
+Fiecare functionalitate pe un branch separat, apoi merge in main:
+ proj-1-setup, proj-2-model, proj-3-persistence, proj-4-add,
+ proj-5-view, proj-6-summary, proj-7-live-events, proj-8-ui
