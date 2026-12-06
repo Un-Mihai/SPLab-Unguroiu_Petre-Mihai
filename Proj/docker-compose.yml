@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: storyboard-db
+    environment:
+      POSTGRES_DB: storyboard
+      POSTGRES_USER: storyboard
+      POSTGRES_PASSWORD: storyboard
+    ports:
+      - "5432:5432"
+    volumes:
+      - storyboard-data:/var/lib/postgresql/data
+
+volumes:
+  storyboard-data:
