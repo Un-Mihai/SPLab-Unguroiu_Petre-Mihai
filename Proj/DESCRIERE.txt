@@ -2,7 +2,7 @@ PROIECT INDIVIDUAL - SABLOANE DE PROIECTARE
 ===========================================
 
 Titlu: Film Storyboard - planificator de filme (scene, cadre, buget, durata)
-Student: Petre Mihai
+Student: Unguroiu Petre-Mihai
 
 1. DESCRIERE
 ------------
@@ -15,7 +15,7 @@ inainte de filmare. Filmul este descompus intr-o structura de tip ARBORE:
                ├── ScriptLine       - replica din scenariu (personaj + text)
                ├── StoryboardImage  - schita / imaginea cadrului (URL + descriere)
                ├── BudgetItem       - cost (EUR) pentru cadrul respectiv
-               └── Duration         - durata cadrului (secunde)
+               └── ShotDuration     - durata cadrului (secunde)
 
 Exemplu:
     Film "Ultimul tren"
@@ -60,10 +60,14 @@ Exemplu:
  PUT    /api/films/{id}                   editeaza filmul
  DELETE /api/films/{id}                   sterge filmul
  POST   /api/films/{id}/scenes            adauga scena
+ PUT    /api/scenes/{id}                  editeaza scena
  DELETE /api/scenes/{id}                  sterge scena
  POST   /api/scenes/{id}/shots            adauga cadru
+ PUT    /api/shots/{id}                   editeaza cadrul
  DELETE /api/shots/{id}                   sterge cadru
  POST   /api/shots/{id}/elements          adauga element (type: script|image|budget|duration)
+ GET    /api/elements/{id}                un element
+ GET    /api/elements/{id}/preview        incarca imaginea prin Proxy
  DELETE /api/elements/{id}                sterge element
  GET    /api/films/{id}/render            arborele ca text indentat
  GET    /api/films/{id}/summary?cost=raw|contingency   rezumatul filmului
