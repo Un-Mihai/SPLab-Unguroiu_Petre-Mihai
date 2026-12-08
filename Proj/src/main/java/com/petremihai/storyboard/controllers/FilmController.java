@@ -6,6 +6,9 @@ import com.petremihai.storyboard.controllers.dto.SceneRequest;
 import com.petremihai.storyboard.model.Film;
 import com.petremihai.storyboard.model.Scene;
 import com.petremihai.storyboard.service.StoryboardService;
+import com.petremihai.storyboard.strategy.CostStrategyResolver;
+import com.petremihai.storyboard.visitor.FilmSummary;
+import com.petremihai.storyboard.visitor.FilmSummaryVisitor;
 import com.petremihai.storyboard.visitor.TreeRenderVisitor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -17,9 +20,11 @@ import java.util.List;
 @RequestMapping("/api/films")
 public class FilmController {
     private final StoryboardService service;
+    private final CostStrategyResolver costStrategies;
 
-    public FilmController(StoryboardService service) {
+    public FilmController(StoryboardService service, CostStrategyResolver costStrategies) {
         this.service = service;
+        this.costStrategies = costStrategies;
     }
 
     @GetMapping
@@ -39,6 +44,14 @@ public class FilmController {
         TreeRenderVisitor visitor = new TreeRenderVisitor();
         service.getFilm(id).accept(visitor);
         return visitor.getResult();
+    }
+
+    // rezumatul filmului, calculat cu FilmSummaryVisitor + CostStrategy
+    @GetMapping("/{id}/summary")
+    public FilmSummary summary(@PathVariable Long id, @RequestParam(defaultValue = "raw") String cost) {
+        FilmSummaryVisitor visitor = new FilmSummaryVisitor(costStrategies.resolve(cost));
+        service.getFilm(id).accept(visitor);
+        return visitor.getSummary();
     }
 
     @PostMapping
