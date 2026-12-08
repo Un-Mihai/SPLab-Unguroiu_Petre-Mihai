@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+import java.io.IOException;
+
 // Fiecare client care deschide /api/events devine un Observer
 @RestController
 public class EventsController {
@@ -23,6 +25,12 @@ public class EventsController {
         emitter.onCompletion(() -> subject.detach(observer));
         emitter.onTimeout(() -> subject.detach(observer));
         emitter.onError(e -> subject.detach(observer));
+        try {
+            // primul mesaj: confirma conexiunea catre client
+            emitter.send(SseEmitter.event().name("connected").data("ok"));
+        } catch (IOException e) {
+            subject.detach(observer);
+        }
         return emitter;
     }
 }

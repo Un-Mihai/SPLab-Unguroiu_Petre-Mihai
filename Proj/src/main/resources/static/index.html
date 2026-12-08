@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Film Storyboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>🎬 Film Storyboard</h1>
+    <span id="live" class="live off" title="Server-Sent Events">● live</span>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Filme</h2>
+        <ul id="filmList" class="film-list"></ul>
+
+        <form id="filmForm" class="card form">
+            <h3>Film nou</h3>
+            <input name="title" placeholder="Titlu *" required>
+            <input name="director" placeholder="Regizor">
+            <input name="genre" placeholder="Gen">
+            <button type="submit">Adaugă film</button>
+        </form>
+    </aside>
+
+    <main id="main" class="main">
+        <p class="empty">Selectează un film din stânga sau adaugă unul nou.</p>
+    </main>
+
+    <section id="summary" class="summary"></section>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
