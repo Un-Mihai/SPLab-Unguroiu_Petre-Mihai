@@ -42,15 +42,15 @@ Exemplu:
  - H2 in memorie pentru teste
  - Interfata web simpla: HTML + CSS + JavaScript (fara framework)
 
-4. SABLOANE DE PROIECTARE FOLOSITE (din laboratoare)
+4. SABLOANE DE PROIECTARE FOLOSITE
 -----------------------------------------------------
- - Composite  (Lab 1): Film / Scene / Shot / elemente implementeaza Element
- - Strategy   (Lab 2): CostStrategy - buget brut vs. buget cu contingenta
- - Proxy      (Lab 2): StoryboardImageProxy - imaginea se incarca doar la cerere
- - Visitor    (Lab 3): FilmSummaryVisitor (summary), TreeRenderVisitor (view text)
- - Dependency Injection + Controllers (Lab 4)
- - Repository + Adapter cu Spring Data JPA (Lab 5-6)
- - Observer + Server-Sent Events (Lab 7)
+ - Composite : Film / Scene / Shot / elemente implementeaza Element
+ - Strategy  : CostStrategy - buget brut vs. buget cu contingenta
+ - Proxy     : StoryboardImageProxy - imaginea se incarca doar la cerere
+ - Visitor   : FilmSummaryVisitor (summary), TreeRenderVisitor (view text)
+ - Dependency Injection + Controllers
+ - Repository + Adapter cu Spring Data JPA
+ - Observer + Server-Sent Events
 
 5. REST API
 -----------
@@ -80,9 +80,3 @@ Exemplu:
  ./mvnw spring-boot:run        # porneste aplicatia
  http://localhost:8080/        # interfata web
  ./mvnw test                   # teste (H2)
-
-7. ORGANIZARE GIT
------------------
-Fiecare functionalitate pe un branch separat, apoi merge in main:
- proj-1-setup, proj-2-model, proj-3-persistence, proj-4-add,
- proj-5-view, proj-6-summary, proj-7-live-events, proj-8-ui
