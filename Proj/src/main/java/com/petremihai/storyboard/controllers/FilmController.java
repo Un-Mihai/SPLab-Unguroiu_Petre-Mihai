@@ -1,12 +1,17 @@
 package com.petremihai.storyboard.controllers;
 
+import com.petremihai.storyboard.controllers.dto.FilmInfo;
 import com.petremihai.storyboard.controllers.dto.FilmRequest;
 import com.petremihai.storyboard.controllers.dto.SceneRequest;
 import com.petremihai.storyboard.model.Film;
 import com.petremihai.storyboard.model.Scene;
 import com.petremihai.storyboard.service.StoryboardService;
+import com.petremihai.storyboard.visitor.TreeRenderVisitor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/films")
@@ -15,6 +20,25 @@ public class FilmController {
 
     public FilmController(StoryboardService service) {
         this.service = service;
+    }
+
+    @GetMapping
+    public List<FilmInfo> getAll() {
+        return service.findAllFilms().stream().map(FilmInfo::of).toList();
+    }
+
+    // arborele complet: film -> scene -> cadre -> elemente
+    @GetMapping("/{id}")
+    public Film getById(@PathVariable Long id) {
+        return service.getFilm(id);
+    }
+
+    // arborele ca text indentat, construit cu TreeRenderVisitor
+    @GetMapping(value = "/{id}/render", produces = MediaType.TEXT_PLAIN_VALUE)
+    public String render(@PathVariable Long id) {
+        TreeRenderVisitor visitor = new TreeRenderVisitor();
+        service.getFilm(id).accept(visitor);
+        return visitor.getResult();
     }
 
     @PostMapping
