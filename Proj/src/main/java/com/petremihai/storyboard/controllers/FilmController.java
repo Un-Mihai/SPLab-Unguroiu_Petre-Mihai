@@ -5,6 +5,7 @@ import com.petremihai.storyboard.controllers.dto.FilmRequest;
 import com.petremihai.storyboard.controllers.dto.SceneRequest;
 import com.petremihai.storyboard.model.Film;
 import com.petremihai.storyboard.model.Scene;
+import com.petremihai.storyboard.observer.StoryboardEventsSubject;
 import com.petremihai.storyboard.service.StoryboardService;
 import com.petremihai.storyboard.strategy.CostStrategyResolver;
 import com.petremihai.storyboard.visitor.FilmSummary;
@@ -20,10 +21,13 @@ import java.util.List;
 @RequestMapping("/api/films")
 public class FilmController {
     private final StoryboardService service;
+    private final StoryboardEventsSubject events;
     private final CostStrategyResolver costStrategies;
 
-    public FilmController(StoryboardService service, CostStrategyResolver costStrategies) {
+    public FilmController(StoryboardService service, CostStrategyResolver costStrategies,
+                          StoryboardEventsSubject events) {
         this.service = service;
+        this.events = events;
         this.costStrategies = costStrategies;
     }
 
@@ -57,23 +61,30 @@ public class FilmController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Film create(@RequestBody FilmRequest request) {
-        return service.createFilm(request.title(), request.director(), request.genre());
+        Film film = service.createFilm(request.title(), request.director(), request.genre());
+        events.publish("created", "film", film.getId(), film.getId());
+        return film;
     }
 
     @PutMapping("/{id}")
     public Film update(@PathVariable Long id, @RequestBody FilmRequest request) {
-        return service.updateFilm(id, request.title(), request.director(), request.genre());
+        Film film = service.updateFilm(id, request.title(), request.director(), request.genre());
+        events.publish("updated", "film", id, id);
+        return film;
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         service.deleteFilm(id);
+        events.publish("deleted", "film", id, id);
     }
 
     @PostMapping("/{id}/scenes")
     @ResponseStatus(HttpStatus.CREATED)
     public Scene addScene(@PathVariable Long id, @RequestBody SceneRequest request) {
-        return service.addScene(id, request.title(), request.location());
+        Scene scene = service.addScene(id, request.title(), request.location());
+        events.publish("created", "scene", scene.getId(), id);
+        return scene;
     }
 }
